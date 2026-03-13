@@ -1,10 +1,13 @@
+import { useState } from "react";
 import "./App.css";
 import Book from "./components/Book";
 import { Counter } from "./components/Counter/Counter";
+import Example from "./components/Example";
 import GoldPriceCalculator from "./components/GoldPriceCalculator";
 import Greeting from "./components/Greeting/Greeting";
 import Hero from "./components/Hero/Hero";
 import { ProfileCard } from "./components/ProfileCard/ProfileCard";
+import SpaceMission from "./components/SpaceMission";
 import Tool from "./components/Tool/Tool";
 
 const bookProps = {
@@ -16,15 +19,30 @@ const bookProps = {
 };
 
 function App() {
+  const [toggle, setToggle] = useState(true);
+
+  const handleToggle = () => {
+    setToggle((prev) => !prev);
+  };
+
   return (
     <>
       <h1>Hello React</h1>
+      <button type="button" onClick={handleToggle}>
+        Toggle example
+      </button>
+      {toggle && <Example />}
+
+   
       <Tool />
       <Greeting name="John" />
       <Greeting name="Bob" />
       <Greeting name="Ioann" age={20} />
       <Hero />
       <Counter />
+
+      <SpaceMission />
+      <SpaceMission />
 
       <GoldPriceCalculator />
 
