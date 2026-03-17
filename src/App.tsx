@@ -1,10 +1,16 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import "./App.css";
 import Home from "./pages/Home";
 import { Counter } from "./components/Counter/Counter";
 import SpaceMission from "./components/SpaceMission";
 import MainLayout from "./layouts/MainLayout";
 import NotFound from "./pages/NotFound";
+import About from "./pages/About";
+import Contacts from "./pages/Contacts";
+import ProfileLayout from "./layouts/ProfileLayout";
+import Settings from "./pages/Settings";
+import PersonalInfo from "./pages/PersonalInfo";
+import Greeting from "./components/Greeting/Greeting";
+import ProductPage from "./pages/ProductPage";
 
 function App() {
   return (
@@ -15,6 +21,17 @@ function App() {
             <Route index element={<Home />} />
             <Route path="/counter" element={<Counter />} />
             <Route path="/space-mission" element={<SpaceMission />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contacts" element={<Contacts />} />
+            {/* Path variable */}
+            <Route path="/products/:id" element={<ProductPage />} />
+
+            <Route path="/profile" element={<ProfileLayout />}>
+              <Route path="/profile" element={<Greeting name="John" />} />
+              <Route path="/profile/settings" element={<Settings />} />
+              <Route path="/profile/personal-info" element={<PersonalInfo />} />
+            </Route>
+
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

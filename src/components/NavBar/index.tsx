@@ -1,11 +1,30 @@
 import { NavLink } from "react-router-dom";
+import styles from "./NavBar.module.css";
+import clsx from "clsx";
 
 export default function NavBar() {
+  const getClasses = ({ isActive }: { isActive: boolean }) =>
+    clsx(styles.link, isActive && styles.active);
   return (
-    <nav>
-      <NavLink to="/counter">Counter</NavLink>
-      <NavLink to="/">Home</NavLink>
-      <NavLink to="/space-mission">Space mission</NavLink>
+    <nav className={styles.navBar}>
+      <NavLink to="/counter" className={getClasses}>
+        Counter
+      </NavLink>
+      <NavLink to="/" className={getClasses}>
+        Home
+      </NavLink>
+      <NavLink to="/space-mission" className={getClasses}>
+        Space mission
+      </NavLink>
+      <NavLink to="/about" className={getClasses}>
+        About us
+      </NavLink>
+      <NavLink to="/contacts" className={getClasses}>
+        Contacts
+      </NavLink>
+      <NavLink to="/profile" className={getClasses}>
+        Profile
+      </NavLink>
     </nav>
   );
 }
