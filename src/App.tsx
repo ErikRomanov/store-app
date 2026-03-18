@@ -11,6 +11,10 @@ import Settings from "./pages/Settings";
 import PersonalInfo from "./pages/PersonalInfo";
 import Greeting from "./components/Greeting/Greeting";
 import ProductPage from "./pages/ProductPage";
+import UsersPage from "./pages/UsersPage";
+import UserPage from "./pages/UserPage";
+import RegisterPage from "./pages/RegisterPage";
+import LoginPage from "./pages/LoginPage";
 
 function App() {
   return (
@@ -25,6 +29,10 @@ function App() {
             <Route path="/contacts" element={<Contacts />} />
             {/* Path variable */}
             <Route path="/products/:id" element={<ProductPage />} />
+            <Route path="/users" element={<UsersPage />} />
+            <Route path="/users/:id" element={<UserPage />} />
+            <Route path="/signup" element={<RegisterPage />} />
+            <Route path="/signin" element={<LoginPage />} />
 
             <Route path="/profile" element={<ProfileLayout />}>
               <Route path="/profile" element={<Greeting name="John" />} />

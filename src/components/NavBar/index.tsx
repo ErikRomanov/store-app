@@ -25,6 +25,17 @@ export default function NavBar() {
       <NavLink to="/profile" className={getClasses}>
         Profile
       </NavLink>
+
+      <NavLink to="/users" className={getClasses}>
+        Users
+      </NavLink>
+      <NavLink to="/signup" className={getClasses}>
+        Sign up
+      </NavLink>
+
+      <NavLink to="/signin" className={getClasses}>
+        Sign in
+      </NavLink>
     </nav>
   );
 }
