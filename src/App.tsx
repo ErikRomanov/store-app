@@ -15,6 +15,8 @@ import UsersPage from "./pages/UsersPage";
 import UserPage from "./pages/UserPage";
 import RegisterPage from "./pages/RegisterPage";
 import LoginPage from "./pages/LoginPage";
+import CategoriesPage from "./pages/CategoriesPage";
+import { CreateCategoryPage } from "./pages/CreateCategoryPage";
 
 function App() {
   return (
@@ -33,6 +35,8 @@ function App() {
             <Route path="/users/:id" element={<UserPage />} />
             <Route path="/signup" element={<RegisterPage />} />
             <Route path="/signin" element={<LoginPage />} />
+            <Route path="/categories" element={<CategoriesPage />} />
+            <Route path="/categories/create" element={<CreateCategoryPage />} />
 
             <Route path="/profile" element={<ProfileLayout />}>
               <Route path="/profile" element={<Greeting name="John" />} />
