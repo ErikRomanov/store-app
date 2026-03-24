@@ -18,43 +18,46 @@ import LoginPage from "./pages/LoginPage";
 import CategoriesPage from "./pages/CategoriesPage";
 import { CreateCategoryPage } from "./pages/CreateCategoryPage";
 import { AuthProvider } from "./providers/AuthProvider";
+import { CartProvider } from "./pages/UsersPage/CartProvider";
 
 function App() {
   return (
     <>
       <BrowserRouter>
         <AuthProvider>
-          <Routes>
-            <Route path="/" element={<MainLayout />}>
-              <Route index element={<Home />} />
-              <Route path="/counter" element={<Counter />} />
-              <Route path="/space-mission" element={<SpaceMission />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contacts" element={<Contacts />} />
-              {/* Path variable */}
-              <Route path="/products/:id" element={<ProductPage />} />
-              <Route path="/users" element={<UsersPage />} />
-              <Route path="/users/:id" element={<UserPage />} />
-              <Route path="/signup" element={<RegisterPage />} />
-              <Route path="/signin" element={<LoginPage />} />
-              <Route path="/categories" element={<CategoriesPage />} />
-              <Route
-                path="/categories/create"
-                element={<CreateCategoryPage />}
-              />
-
-              <Route path="/profile" element={<ProfileLayout />}>
-                <Route path="/profile" element={<Greeting name="John" />} />
-                <Route path="/profile/settings" element={<Settings />} />
+          <CartProvider>
+            <Routes>
+              <Route path="/" element={<MainLayout />}>
+                <Route index element={<Home />} />
+                <Route path="/counter" element={<Counter />} />
+                <Route path="/space-mission" element={<SpaceMission />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contacts" element={<Contacts />} />
+                {/* Path variable */}
+                <Route path="/products/:id" element={<ProductPage />} />
+                <Route path="/users" element={<UsersPage />} />
+                <Route path="/users/:id" element={<UserPage />} />
+                <Route path="/signup" element={<RegisterPage />} />
+                <Route path="/signin" element={<LoginPage />} />
+                <Route path="/categories" element={<CategoriesPage />} />
                 <Route
-                  path="/profile/personal-info"
-                  element={<PersonalInfo />}
+                  path="/categories/create"
+                  element={<CreateCategoryPage />}
                 />
-              </Route>
 
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
+                <Route path="/profile" element={<ProfileLayout />}>
+                  <Route path="/profile" element={<Greeting name="John" />} />
+                  <Route path="/profile/settings" element={<Settings />} />
+                  <Route
+                    path="/profile/personal-info"
+                    element={<PersonalInfo />}
+                  />
+                </Route>
+
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </CartProvider>
         </AuthProvider>
       </BrowserRouter>
     </>
